@@ -18,6 +18,8 @@ Download things, process media, automate tasks. *code, vibe, repeat...*
 
 ## See the [scripts](scripts/README.md)
 
+## See the [Doodle Shooter release runbook](docs/doodleshooter-release.md)
+
 ## What is this?
 
 Two areas:

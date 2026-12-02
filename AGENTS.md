@@ -111,6 +111,7 @@ MyDrive/CollabMedia/
 - Second line: `# <short description>` — appears in `make help`
 - `set -euo pipefail` on the third line
 - No hardcoded paths — use env vars or positional args
+- Keep scripts reusable across tasks and collections. Pass case-specific paths, names, filters, and data at runtime. Keep personal collection layouts and one-off cases out of scripts and use generic examples in shared docs.
 - Deps checked at top with clear error messages
 
 ## Sync

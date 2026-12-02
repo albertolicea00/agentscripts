@@ -7,6 +7,10 @@ Format: `Added | Changed | Fixed | Removed` under each date.
 
 ---
 
+## 2026-11-28
+
+- Added: `docs/doodleshooter-release.md` — document tag-triggered and manual builds for the Windows ZIP, signed Android APK, and universal macOS DMG.
+
 ## 2026-11-20
 
 - Changed: `README.md` — documented optional, disabled-by-default `rclone` integration for persistent Google Drive access on Colab SSH (requires explicit user permission and can be disabled anytime).

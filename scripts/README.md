@@ -13,6 +13,7 @@ scripts/
 │   └── gh-release-upload-resilient.sh # Sequential GitHub Release asset uploader hardened for slow/unstable links
 └── downloads/
     ├── colab-archive-dl.sh    # Batch Archive.org downloader to Google Drive via Colab CLI SSH (--filter, --max-gb, --cookie, auto-cleanup)
+    ├── dl-game-covers.sh     # Match and download Libretro covers for game placeholders
     ├── dl-gdrive-resilient.py # Resilient Google Drive downloader (folder/split parts, cookie sync, range resume & auto-join)
     ├── dl-romsfun-batch.sh # Download retro/PSP ROMs from romsfun.com in batch from file or URL list
     ├── dl-tubi.sh          # Download Tubi progressive MP4 from M3U8 Detector JSON
@@ -68,3 +69,39 @@ make run-dl-tubi
 ---
 
 > Add new scripts to the table above. The `run-<name>` target is auto-generated — no Makefile edit needed.
+
+## Game covers
+
+Run from the repository root with Python 3.8 or later:
+
+```bash
+make run-dl-game-covers ARGS='"/path/to/library" --report /tmp/game-covers.csv'
+make run-dl-game-covers ARGS='"/path/to/library" --apply --report /tmp/game-covers.csv'
+```
+
+The script finds game metadata files recursively and reads their `Title`,
+`Platform`, and (when available) `Title ID`, `Region`, and `Content Notes`
+fields from Markdown bullets. Use `--metadata-file` for a different filename.
+The first command previews matches. The second writes `cover.png` beside
+each matching `README.md` and skips folders with existing covers. Use
+`--platform PS2` to process a single collection and `--title-prefix "Game Series"` to scope a trial. Libretro's GitHub
+catalog provides covers for PS2, PS3, PS4, Xbox, and Xbox 360. Entries with
+uncertain matches or unavailable artwork are listed in the CSV. Entries
+marked as DLC, updates, patches, add-ons, themes, or demos in Content Notes
+are skipped.
+
+Supply `--cover-map` with a CSV containing `folder` (relative to the library root)
+and `cover_url` to use a verified cover for a specific folder. On macOS,
+`sips` converts non-PNG images to PNG.
+
+List multiple verified URLs for a folder on separate CSV rows to select the
+cover with the most pixels. Use `--apply --upgrade` to replace an existing cover
+when a larger candidate is available.
+
+Pixel count measures resolution. For a sharper source with fewer pixels, use
+`--apply --replace --cover-map PATH` with one visually verified URL per folder.
+
+Use `--jobs N` to control parallel downloads (default 8).
+
+Use `--vgs-source URL` to prefer front covers from a VideoGameShelf source index.
+Repeat it for multiple indexes or add `--vgs-only` to skip the Libretro fallback.

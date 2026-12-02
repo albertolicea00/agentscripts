@@ -7,6 +7,12 @@ Format: `Added | Changed | Fixed | Removed` under each date.
 
 ---
 
+## 2026-12-01
+
+- Changed: `scripts/downloads/dl-game-covers.sh` — fetch smaller pinned box-art indexes download independent covers in parallel, and accept VideoGameShelf front-cover catalogs.
+
+- Added: `scripts/downloads/dl-game-covers.sh` — match Libretro box art against game placeholders, preview matches in CSV, and download covers in batches with platform and title-prefix filters and optional CSV cover overrides and resolution-based upgrades and manually verified replacements.
+
 ## 2026-11-25
 
 - Changed: `scripts/utils/colab-gh-release-upload.sh` — added persistent per-chunk checkpointing to a hidden temporary GitHub Draft Release (auto-cleaned on completion), automatic Colab staging directory re-initialization after VM resets, and reduced `rsync --timeout` to 60s.
