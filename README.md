@@ -24,7 +24,7 @@ Download things, process media, automate tasks. *code, vibe, repeat...*
 
 Two areas:
 
-- **`notebooks/`** — Google Colab notebooks organized by category. Each one has a widget UI for input (no hardcoded values), downloads to `/content/`, and copies output to `MyDrive/CollabMedia/` on Drive.
+- **`notebooks/`** — Google Colab notebooks organized by category. Each one has a widget UI for input (no hardcoded values), downloads to `/content/`, and copies output to `MyDrive/ColabMedia/` on Drive.
 - **`scripts/`** — Local shell scripts organized by category, runnable via `make run-<name>`. Auto-discovered — no Makefile edits needed when adding new ones.
 
 Each area has its own sync tooling: notebooks sync with Google Drive via `.sync-colab/`, scripts sync with a VPS via `.sync-vps/`.

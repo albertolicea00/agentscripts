@@ -12,7 +12,7 @@ builds, verifies SHA-256 checksums, copies outputs to Google Drive, flushes
 the Drive FUSE cache, and stops the Colab session.
 
 Options:
-  -d, --drive-dir <path>      Destination under MyDrive/ (default: CollabMedia/builds/godot or $DRIVE_DIR)
+  -d, --drive-dir <path>      Destination under MyDrive/ (default: ColabMedia/builds/godot or $DRIVE_DIR)
   -g, --godot-version <tag>   Godot release tag (default: 4.6.3-stable or $GODOT_VERSION)
   -p, --project-dir <subdir>  Subdirectory containing project.godot (default: auto-detect)
   -t, --targets <csv>         Comma-separated targets: android,windows,linux (default: android,windows)
@@ -29,7 +29,7 @@ Examples:
 EOF
 }
 
-DRIVE_DIR="${DRIVE_DIR:-CollabMedia/builds/godot}"
+DRIVE_DIR="${DRIVE_DIR:-ColabMedia/builds/godot}"
 GODOT_VERSION="${GODOT_VERSION:-4.6.3-stable}"
 PROJECT_DIR=""
 TARGETS="android,windows"

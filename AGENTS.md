@@ -79,7 +79,7 @@ Folder tree showing Drive destination.
 ### Rules
 
 - **No hardcoded user input.** URLs, IDs, file paths → `ipywidgets.Textarea` / `ipywidgets.Text`. Widget starts empty.
-- **Drive output required** (last cell): copy to `MyDrive/CollabMedia/<category>/<notebook-name>/`.
+- **Drive output required** (last cell): copy to `MyDrive/ColabMedia/<category>/<notebook-name>/`.
 - Colab temp output to `/content/<category>/<notebook-name>/`.
 - Use `cloudscraper` for Cloudflare-protected sites.
 - Widget pattern:
@@ -96,7 +96,7 @@ Folder tree showing Drive destination.
 ### Drive output structure
 
 ```
-MyDrive/CollabMedia/
+MyDrive/ColabMedia/
 ├── downloads/
 │   ├── romsfun/         ← notebooks/downloads/romsfun.ipynb
 │   ├── hls-colab/       ← notebooks/downloads/hls-colab.ipynb

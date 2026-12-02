@@ -74,7 +74,7 @@ En Colab:
    🚀 COLAB SSH BRIDGE IS ACTIVE!
    Hostname: random-words-1234.trycloudflare.com
    ```
-5. La **Celda 7** guardará la sesión en Google Drive (`CollabMedia/utils/colab-connect/session.json`) y mantendrá el túnel activo.
+5. La **Celda 7** guardará la sesión en Google Drive (`ColabMedia/utils/colab-connect/session.json`) y mantendrá el túnel activo.
 
 ### Paso 3: Conectarse desde tu Mac
 

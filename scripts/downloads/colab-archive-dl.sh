@@ -171,7 +171,7 @@ if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", item):
 
 exts = tuple("." + x.strip().lower().lstrip(".") for x in exts_csv.split(",") if x.strip())
 work = Path(f"/content/downloads/archive-torrents/{item}/verified")
-dest = Path(f"/content/drive/MyDrive/CollabMedia/downloads/archive-torrents/{item}")
+dest = Path(f"/content/drive/MyDrive/ColabMedia/downloads/archive-torrents/{item}")
 work.mkdir(parents=True, exist_ok=True)
 dest.mkdir(parents=True, exist_ok=True)
 

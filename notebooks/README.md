@@ -17,10 +17,10 @@ Run `make help` from repo root or this folder to see all commands.
 
 | Notebook | Open | Description |
 |---|---|---|
-| [downloads/archive-torrents.ipynb](downloads/archive-torrents.ipynb) | `make open-archive-torrents` | Download Archive.org ISO images using torrents with HTTPS fallback, verify SHA-1, and copy to `CollabMedia/downloads/archive-torrents/`. |
-| [downloads/romsfun.ipynb](downloads/romsfun.ipynb) | `make open-romsfun` | Scrape and download PSP ROM ISOs from romsfun.com. Bypasses Cloudflare via `cloudscraper`. Output → `CollabMedia/downloads/romsfun/`. |
-| [downloads/hls-colab.ipynb](downloads/hls-colab.ipynb) | `make open-hls` | Download HLS/obfuscated streams (TikTok CDN, standard m3u8, direct MP4). Accepts M3U8 Detector JSON. Output → `CollabMedia/downloads/hls-colab/`. |
-| [downloads/ytdlp-2drive.ipynb](downloads/ytdlp-2drive.ipynb) | `make open-ytdlp` | yt-dlp + EJS/PO-token solver. Requires `cookies.txt`. Output → `CollabMedia/downloads/ytdlp-2drive/`. |
+| [downloads/archive-torrents.ipynb](downloads/archive-torrents.ipynb) | `make open-archive-torrents` | Download Archive.org ISO images using torrents with HTTPS fallback, verify SHA-1, and copy to `ColabMedia/downloads/archive-torrents/`. |
+| [downloads/romsfun.ipynb](downloads/romsfun.ipynb) | `make open-romsfun` | Scrape and download PSP ROM ISOs from romsfun.com. Bypasses Cloudflare via `cloudscraper`. Output → `ColabMedia/downloads/romsfun/`. |
+| [downloads/hls-colab.ipynb](downloads/hls-colab.ipynb) | `make open-hls` | Download HLS/obfuscated streams (TikTok CDN, standard m3u8, direct MP4). Accepts M3U8 Detector JSON. Output → `ColabMedia/downloads/hls-colab/`. |
+| [downloads/ytdlp-2drive.ipynb](downloads/ytdlp-2drive.ipynb) | `make open-ytdlp` | yt-dlp + EJS/PO-token solver. Requires `cookies.txt`. Output → `ColabMedia/downloads/ytdlp-2drive/`. |
 
 ---
 
@@ -28,7 +28,7 @@ Run `make help` from repo root or this folder to see all commands.
 
 | Notebook | Open | Description |
 |---|---|---|
-| [utils/colab-connect.ipynb](utils/colab-connect.ipynb) | `make open-colab-connect` | OpenSSH daemon + Cloudflare Tunnel bridge for remote SSH & command execution. Output → `CollabMedia/utils/colab-connect/session.json`. |
+| [utils/colab-connect.ipynb](utils/colab-connect.ipynb) | `make open-colab-connect` | OpenSSH daemon + Cloudflare Tunnel bridge for remote SSH & command execution. Output → `ColabMedia/utils/colab-connect/session.json`. |
 
 ---
 

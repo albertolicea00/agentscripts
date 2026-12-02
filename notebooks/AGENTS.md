@@ -24,7 +24,7 @@ Scoped rules for AI agents working inside `notebooks/`.
 4. Setup cell — reads widget values, initializes clients/paths
 5. Logic cells — functions, processing
 6. Run cell — executes against collected input
-7. Drive copy cell — required, copies to `CollabMedia/<category>/<name>/`
+7. Drive copy cell — required, copies to `ColabMedia/<category>/<name>/`
 
 ## Sync (.sync-colab/)
 

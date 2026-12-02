@@ -8,7 +8,7 @@ If you want the scripts — fork it. [MIT license](LICENSE). Take everything.
 
 1. Place at `notebooks/<category>/<name>.ipynb`
 2. Second cell must be a markdown header — see [AGENTS.md](AGENTS.md) for the required template
-3. No hardcoded input — widgets only. Drive output required (last cell → `MyDrive/CollabMedia/`)
+3. No hardcoded input — widgets only. Drive output required (last cell → `MyDrive/ColabMedia/`)
 4. Add row to `notebooks/README.md`
 5. Add `open-<name>` target to `notebooks/Makefile` and forward it from root `Makefile`
 6. Update `notebooks/CHANGELOG.md`
@@ -24,7 +24,7 @@ If you want the scripts — fork it. [MIT license](LICENSE). Take everything.
 ## Conventions
 
 - No hardcoded credentials, paths, or URLs anywhere
-- Output goes to `MyDrive/CollabMedia/` (notebooks) or `scripts/output/` (scripts)
+- Output goes to `MyDrive/ColabMedia/` (notebooks) or `scripts/output/` (scripts)
 - `set -euo pipefail` on every shell script
 - Deps checked at top with clear error messages
 
