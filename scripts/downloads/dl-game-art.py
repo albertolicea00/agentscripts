@@ -13,7 +13,7 @@ API key: env SGDB_API_KEY or a file (default ~/.config/steamgriddb/key). Without
 only titledb banners are fetched.
 
 Usage:
-  dl-game-art.py <platform_dir> [more dirs] [--only cover|banner|both] [--min-cover-width 600]
+  dl-game-art.py <platform_dir> [more dirs] [--only cover|banner|both] [--workers 4] [--min-cover-width 600]
                  [--min-banner-width 1280] [--force] [--dry-run] [--limit N] [--report out.csv]
 """
 
@@ -25,7 +25,9 @@ import os
 import re
 import sys
 import time
+import threading
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
@@ -123,7 +125,10 @@ class SteamGridDB:
         self.cache = {}
 
     def get(self, path):
-        return json.loads(http(f"{SGDB}{path}", self.h)).get("data") or []
+        try:
+            return json.loads(http(f"{SGDB}{path}", self.h)).get("data") or []
+        except ValueError:  # empty or non-JSON body
+            return []
 
     def game_id(self, title):
         n = norm(title)
@@ -166,6 +171,7 @@ def main():
     ap.add_argument("--key-file", default=str(Path.home() / ".config" / "steamgriddb" / "key"))
     ap.add_argument("--max-cover-width", type=int, default=660, help="Downscale covers wider than this (0 = keep original)")
     ap.add_argument("--max-banner-width", type=int, default=1920, help="Downscale banners wider than this (0 = keep original)")
+    ap.add_argument("--workers", type=int, default=1, help="Games processed in parallel (default 1)")
     ap.add_argument("--delay", type=float, default=0.3, help="Seconds between API calls")
     a = ap.parse_args()
 
@@ -173,7 +179,6 @@ def main():
     sgdb = SteamGridDB(key) if key else None
     if not sgdb:
         print("No SteamGridDB key found: covers and non-Switch banners will be skipped.", flush=True)
-    tdb = None
     missing, stats = [], {"cover": 0, "banner": 0, "skipped": 0}
 
     folders = []
@@ -185,19 +190,23 @@ def main():
     if a.limit:
         folders = folders[: a.limit]
 
-    for i, f in enumerate(folders, 1):
+    needs_titledb = a.only in ("both", "banner") and any(
+        "SWITCH" in f.parent.name.upper() for f in folders)
+    tdb = TitleDB() if needs_titledb else None
+    lock = threading.Lock()
+
+    def process(i, f):
         title, tid, platform = readme_fields(f)
         is_switch = "switch" in platform.lower() or "SWITCH" in f.parent.name.upper()
-        status = []
+        status, miss, done, skipped = [], [], {"cover": 0, "banner": 0}, 0
         for kind in (["cover", "banner"] if a.only == "both" else [a.only]):
             dest = f / f"{kind}.png"
             minw = a.min_cover_width if kind == "cover" else a.min_banner_width
             if dest.exists() and not a.force and image_width(dest) >= minw:
-                stats["skipped"] += 1
+                skipped += 1
                 continue
             url = None
-            if kind == "banner" and is_switch:
-                tdb = tdb or TitleDB()
+            if kind == "banner" and is_switch and tdb:
                 url = tdb.banner(tid)
             if not url and sgdb:
                 gid = sgdb.game_id(title)
@@ -209,19 +218,29 @@ def main():
                         url = sgdb.best("heroes", gid, "types=static&mimes=image/png,image/jpeg")
                     time.sleep(a.delay)
             if not url:
-                missing.append((f.parent.name, f.name, kind, title, tid))
+                miss.append((f.parent.name, f.name, kind, title, tid))
                 status.append(f"{kind}: not found")
                 continue
             try:
                 w, h = save_png(http(url), dest, a.dry_run,
                                 a.max_cover_width if kind == "cover" else a.max_banner_width)
-                stats[kind] += 1
+                done[kind] += 1
                 status.append(f"{kind}: {w}x{h}")
             except Exception as e:  # noqa: BLE001
-                missing.append((f.parent.name, f.name, kind, title, f"error: {e}"))
+                miss.append((f.parent.name, f.name, kind, title, f"error: {e}"))
                 status.append(f"{kind}: error")
-        if status:
-            print(f"[{i}/{len(folders)}] {f.name[:60]} -> {', '.join(status)}", flush=True)
+        with lock:
+            missing.extend(miss)
+            stats["skipped"] += skipped
+            stats["cover"] += done["cover"]
+            stats["banner"] += done["banner"]
+            if status:
+                print(f"[{i}/{len(folders)}] {f.name[:60]} -> {', '.join(status)}", flush=True)
+
+    with ThreadPoolExecutor(max_workers=max(1, a.workers)) as pool:
+        futures = [pool.submit(process, i, f) for i, f in enumerate(folders, 1)]
+        for fut in as_completed(futures):
+            fut.result()
 
     print(f"\nDone. covers={stats['cover']} banners={stats['banner']} already-ok={stats['skipped']} missing={len(missing)}")
     if a.report and missing:
