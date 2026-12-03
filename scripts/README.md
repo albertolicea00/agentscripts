@@ -13,6 +13,7 @@ scripts/
 │   └── gh-release-upload-resilient.sh # Sequential GitHub Release asset uploader hardened for slow/unstable links
 └── downloads/
     ├── colab-archive-dl.sh    # Batch Archive.org downloader to Google Drive via Colab CLI SSH (--filter, --max-gb, --cookie, auto-cleanup)
+    ├── dl-game-art.py        # High-res cover + banner art for game folders (titledb + SteamGridDB)
     ├── dl-game-covers.sh     # Match and download Libretro covers for game placeholders
     ├── dl-gdrive-resilient.py # Resilient Google Drive downloader (folder/split parts, cookie sync, range resume & auto-join)
     ├── dl-romsfun-batch.sh # Download retro/PSP ROMs from romsfun.com in batch from file or URL list
@@ -52,6 +53,7 @@ make run-dl-tubi
 | Script | Command | Description |
 |---|---|---|
 | [downloads/colab-archive-dl.sh](downloads/colab-archive-dl.sh) | `make run-colab-archive-dl` | Downloads Archive.org items (`.iso`, `.zip`, `.pkg`, `.7z`, `.chd`, `.rar`) to Google Drive via Colab CLI SSH (`aria2c` HTTPS `--split=8` + SHA-1 verification). Supports `--filter`, `--exclude`, `--max-gb`, `--list`, Archive.org cookies (`--cookie` / `ARCHIVE_COOKIE`), automatic `/content/` cleanup after Drive copy, and direct-to-Drive mode when a file exceeds Colab local disk. |
+| [downloads/dl-game-art.py](downloads/dl-game-art.py) | `make run-dl-game-art` | Downloads high-resolution `cover.png` (portrait, SteamGridDB grids 600x900/660x930) and `banner.png` (landscape: official eShop 1920x1080 via blawar/titledb for Switch, SteamGridDB heroes otherwise) for every game folder with a `README.md`. Skips images already large enough, downscales oversized art, and writes a CSV of games without art. Needs a SteamGridDB API key in `SGDB_API_KEY` or `~/.config/steamgriddb/key` for covers and non-Switch banners. |
 | [downloads/dl-gdrive-resilient.py](downloads/dl-gdrive-resilient.py) | `make run-dl-gdrive-resilient` | Resilient Google Drive downloader: handles folders, split parts, Chrome/browser cookie sync, Range resuming, and auto-joining. |
 | [downloads/dl-romsfun-batch.sh](downloads/dl-romsfun-batch.sh) | `make run-dl-romsfun-batch` | Downloads retro/PSP ROMs from romsfun.com in batch from file or URL list. Handles Cloudflare, dynamic CDN tokens, resume, and extraction. |
 | [downloads/dl-tubi.sh](downloads/dl-tubi.sh) | `make run-dl-tubi` | Downloads Tubi progressive MP4 from an M3U8 Detector JSON export. Dedupes repeated segment URLs (single file, not real HLS chunks). |
@@ -69,6 +71,18 @@ make run-dl-tubi
 ---
 
 > Add new scripts to the table above. The `run-<name>` target is auto-generated — no Makefile edit needed.
+
+## Game art (high-res covers and banners)
+
+```bash
+make run-dl-game-art ARGS='"/path/to/PLATFORM folder" --dry-run --limit 5'
+make run-dl-game-art ARGS='"/path/to/PLATFORM folder" "/path/to/other" --report /tmp/game-art-missing.csv'
+```
+
+Options: `--only cover|banner|both`, `--min-cover-width 600`, `--min-banner-width 1280`,
+`--max-cover-width 660`, `--max-banner-width 1920`, `--force`, `--delay 0.3`.
+Store the SteamGridDB key yourself so it never appears in shell history or logs:
+`read -s k && echo "$k" > ~/.config/steamgriddb/key && chmod 600 ~/.config/steamgriddb/key`.
 
 ## Game covers
 

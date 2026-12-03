@@ -7,6 +7,11 @@ Format: `Added | Changed | Fixed | Removed` under each date.
 
 ---
 
+## 2026-12-03
+
+- Added: `scripts/downloads/dl-game-art.py` — download high-res `cover.png` (SteamGridDB grids) and `banner.png` (Switch eShop art via blawar/titledb, SteamGridDB heroes otherwise) for game catalog folders; skips images already large enough, downscales oversized art, reports games without art.
+- Changed: `scripts/README.md` — documented `scripts/downloads/dl-game-art.py` (`make run-dl-game-art`).
+
 ## 2026-12-01
 
 - Changed: `scripts/downloads/dl-game-covers.sh` — fetch smaller pinned box-art indexes download independent covers in parallel, and accept VideoGameShelf front-cover catalogs.
