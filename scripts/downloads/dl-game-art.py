@@ -42,7 +42,7 @@ TITLEDB_URL = "https://raw.githubusercontent.com/blawar/titledb/master/US.en.jso
 CACHE = Path(os.environ.get("GAME_ART_CACHE", Path.home() / ".cache" / "game-art"))
 
 
-def http(url, headers=None, retries=2):
+def http(url, headers=None, retries=4):
     req = Request(url, headers={"User-Agent": UA, **(headers or {})})
     for attempt in range(retries + 1):
         try:
@@ -51,10 +51,10 @@ def http(url, headers=None, retries=2):
         except HTTPError as e:
             if e.code in (404, 401, 403) or attempt == retries:
                 raise
-        except URLError:
+        except (URLError, OSError):  # includes RemoteDisconnected, resets, timeouts
             if attempt == retries:
                 raise
-        time.sleep(1.5 * (attempt + 1))
+        time.sleep(2 * (attempt + 1))
 
 
 def norm(t):
@@ -133,7 +133,7 @@ class SteamGridDB:
         for term in (title, re.sub(r"\s+-\s+.*$", "", title)):
             try:
                 results = self.get(f"/search/autocomplete/{quote(term)}")
-            except HTTPError:
+            except (HTTPError, URLError, OSError):
                 results = []
             exact = [g for g in results if norm(g.get("name", "")) == n]
             pick = exact[0] if exact else (results[0] if results and norm(results[0]["name"]).startswith(n.split()[0]) else None)
@@ -146,7 +146,7 @@ class SteamGridDB:
     def best(self, kind, gid, params):
         try:
             items = self.get(f"/{kind}/game/{gid}?{params}")
-        except HTTPError:
+        except (HTTPError, URLError, OSError):
             return None
         items = [i for i in items if not i.get("nsfw") and not i.get("humor")]
         items.sort(key=lambda i: (i.get("score", 0), i.get("width", 0)), reverse=True)

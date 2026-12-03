@@ -9,6 +9,7 @@ Format: `Added | Changed | Fixed | Removed` under each date.
 
 ## 2026-12-03
 
+- Fixed: `scripts/downloads/dl-game-art.py` — retry dropped connections (`RemoteDisconnected`, resets, timeouts) up to 4 times with backoff and treat search/listing network failures as "not found" so one bad request no longer aborts a long batch.
 - Added: `scripts/downloads/dl-game-art.py` — download high-res `cover.png` (SteamGridDB grids) and `banner.png` (Switch eShop art via blawar/titledb, SteamGridDB heroes otherwise) for game catalog folders; skips images already large enough, downscales oversized art, reports games without art.
 - Changed: `scripts/README.md` — documented `scripts/downloads/dl-game-art.py` (`make run-dl-game-art`).
 
