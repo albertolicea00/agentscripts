@@ -7,6 +7,11 @@ Format: `Added | Changed | Fixed | Removed` under each date.
 
 ---
 
+## 2026-12-04
+
+- Added: `scripts/downloads/dl-game-art.py` — gap-pass flags `--alt-names` (cleaned title variants), `--relaxed` (any static portrait grid / hero at least the min widths), `--eshop-by-name` (Switch eShop banner by normalized name for non-Switch games) and `--alias-map CSV` (`title,sgdb_id_or_search_term` overrides).
+- Changed: `scripts/README.md` — documented the `dl-game-art.py` gap-pass flags.
+
 ## 2026-12-03
 
 - Changed: `scripts/downloads/dl-game-art.py` — `--workers N` processes games in parallel threads (shared stats and missing report under a lock).
