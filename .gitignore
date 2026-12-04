@@ -26,3 +26,6 @@ build/
 .workspace/*
 !.workspace/.gitkeep
 !.workspace/CHANGELOG.md
+
+# Local backups written by scripts/windows/optimize-headless-minipc.ps1
+optimize-backup/
