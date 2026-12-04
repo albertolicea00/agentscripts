@@ -9,6 +9,8 @@ Format: `Added | Changed | Fixed | Removed` under each date.
 
 ## 2026-12-04
 
+- Added: `scripts/windows/optimize-headless-minipc.ps1` — PowerShell tuning for a headless Windows mini PC used over RDP: High performance power plan, Fast Startup off, Ethernet NIC power saving off (EEE, ULP, K1, reduce-speed, OS power-off; Intel I219-V tested) with Wake-on-LAN on, RDP hardware GPU/AVC444/~60 fps policies, and disconnected RDP sessions kept alive. Non-overwriting backups and a `-Revert` switch.
+- Changed: `scripts/README.md` — documented the new `windows/` category (PowerShell, run directly from an elevated shell; not covered by `make run-*` auto-discovery).
 - Added: `scripts/downloads/dl-game-art.py` — gap-pass flags `--alt-names` (cleaned title variants), `--relaxed` (any static portrait grid / hero at least the min widths), `--eshop-by-name` (Switch eShop banner by normalized name for non-Switch games) and `--alias-map CSV` (`title,sgdb_id_or_search_term` overrides).
 - Changed: `scripts/README.md` — documented the `dl-game-art.py` gap-pass flags.
 

@@ -11,6 +11,8 @@ scripts/
 │   ├── colab-godot-build.sh        # Clone a Godot Git repo on Colab, export debug/release APK/EXE, and copy to Google Drive
 │   ├── colab-rclone.sh             # Opt-in rclone Google Drive setup/teardown for Colab SSH (disabled by default)
 │   └── gh-release-upload-resilient.sh # Sequential GitHub Release asset uploader hardened for slow/unstable links
+├── windows/
+│   └── optimize-headless-minipc.ps1 # Tune a headless Windows mini PC for RDP (power plan, NIC power saving, RDP GPU/fps policies; -Revert supported)
 └── downloads/
     ├── colab-archive-dl.sh    # Batch Archive.org downloader to Google Drive via Colab CLI SSH (--filter, --max-gb, --cookie, auto-cleanup)
     ├── dl-game-art.py        # High-res cover + banner art for game folders (titledb + SteamGridDB)
@@ -47,6 +49,14 @@ Or from inside this folder:
 ```bash
 make run-dl-tubi
 ```
+
+## windows
+
+PowerShell scripts for Windows machines. They are not `.sh`/`.py`, so `make run-*` does not discover them. Run them directly from an elevated PowerShell.
+
+| Script | Command | Description |
+|---|---|---|
+| [windows/optimize-headless-minipc.ps1](windows/optimize-headless-minipc.ps1) | `powershell -ExecutionPolicy Bypass -File scripts\windows\optimize-headless-minipc.ps1 [-NicName Ethernet] [-Revert]` | Tunes a headless Windows mini PC used over RDP: High performance power plan, Fast Startup off, Ethernet NIC power saving off (EEE, Ultra Low Power Mode, reduce-speed-on-power-down, PCIe K1, OS power-off) with Wake-on-LAN magic packet on, RDP policies for hardware GPU / AVC444 / ~60 fps, and disconnected RDP sessions kept alive. Needs Administrator. Keeps non-overwriting backups in `optimize-backup/` next to the script; `-Revert` restores them. BIOS settings (Restore on AC Power Loss, WoL) cannot be changed from Windows. |
 
 ## downloads
 
