@@ -53,7 +53,7 @@ make run-dl-tubi
 | Script | Command | Description |
 |---|---|---|
 | [downloads/colab-archive-dl.sh](downloads/colab-archive-dl.sh) | `make run-colab-archive-dl` | Downloads Archive.org items (`.iso`, `.zip`, `.pkg`, `.7z`, `.chd`, `.rar`) to Google Drive via Colab CLI SSH (`aria2c` HTTPS `--split=8` + SHA-1 verification). Supports `--filter`, `--exclude`, `--max-gb`, `--list`, Archive.org cookies (`--cookie` / `ARCHIVE_COOKIE`), automatic `/content/` cleanup after Drive copy, and direct-to-Drive mode when a file exceeds Colab local disk. |
-| [downloads/dl-game-art.py](downloads/dl-game-art.py) | `make run-dl-game-art` | Downloads high-resolution `cover.png` (portrait, SteamGridDB grids 600x900/660x930) and `banner.png` (landscape: official eShop 1920x1080 via blawar/titledb for Switch, SteamGridDB heroes otherwise) for every game folder with a `README.md`. Skips images already large enough, downscales oversized art, and writes a CSV of games without art. Needs a SteamGridDB API key in `SGDB_API_KEY` or `~/.config/steamgriddb/key` for covers and non-Switch banners. |
+| [downloads/dl-game-art.py](downloads/dl-game-art.py) | `make run-dl-game-art` | Downloads high-resolution `cover.png` (portrait, SteamGridDB grids 600x900/660x930) and `banner.png` (landscape: official eShop 1920x1080 via blawar/titledb for Switch, SteamGridDB heroes otherwise) for every game folder with a `README.md`. Skips images already large enough, downscales oversized art, and writes a CSV of games without art. Needs a SteamGridDB API key in `SGDB_API_KEY` or `~/.config/steamgriddb/key` for covers and non-Switch banners. Gap-pass flags for what the report still lists: `--alt-names`, `--relaxed`, `--eshop-by-name`, `--alias-map CSV`. |
 | [downloads/dl-gdrive-resilient.py](downloads/dl-gdrive-resilient.py) | `make run-dl-gdrive-resilient` | Resilient Google Drive downloader: handles folders, split parts, Chrome/browser cookie sync, Range resuming, and auto-joining. |
 | [downloads/dl-romsfun-batch.sh](downloads/dl-romsfun-batch.sh) | `make run-dl-romsfun-batch` | Downloads retro/PSP ROMs from romsfun.com in batch from file or URL list. Handles Cloudflare, dynamic CDN tokens, resume, and extraction. |
 | [downloads/dl-tubi.sh](downloads/dl-tubi.sh) | `make run-dl-tubi` | Downloads Tubi progressive MP4 from an M3U8 Detector JSON export. Dedupes repeated segment URLs (single file, not real HLS chunks). |
@@ -77,6 +77,7 @@ make run-dl-tubi
 ```bash
 make run-dl-game-art ARGS='"/path/to/PLATFORM folder" --dry-run --limit 5'
 make run-dl-game-art ARGS='"/path/to/PLATFORM folder" "/path/to/other" --report /tmp/game-art-missing.csv'
+make run-dl-game-art ARGS='"/path/to/PLATFORM folder" --alt-names --relaxed --eshop-by-name --alias-map aliases.csv'
 ```
 
 Options: `--only cover|banner|both`, `--min-cover-width 600`, `--min-banner-width 1280`,

@@ -1,0 +1,2 @@
+# False positive: f-string template with variables, not a literal credential
+f54115e33e834a77aa08a7e5f69f2ae2e74f724c:sync/pull.ipynb:connection-uri-credentials:115
